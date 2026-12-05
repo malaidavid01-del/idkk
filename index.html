@@ -48,16 +48,23 @@ body {
 .tree {
     position: absolute;
     bottom: 12%;
+    width: 220px;
+    height: 300px;
+    z-index: 2;
+    filter: drop-shadow(0 0 12px #002c1c);
+}
+
+.tree-shape {
+    position: absolute;
+    inset: 0;
     width: 0;
     height: 0;
     border-left: 110px solid transparent;
     border-right: 110px solid transparent;
     border-bottom: 300px solid #087044;
-    filter: drop-shadow(0 0 12px #002c1c);
-    z-index: 2;
 }
 
-.tree::before {
+.tree-shape::before {
     content: "";
     position: absolute;
     top: 85px;
@@ -67,7 +74,7 @@ body {
     border-bottom: 220px solid #0b8b51;
 }
 
-.tree::after {
+.tree-shape::after {
     content: "";
     position: absolute;
     top: 180px;
@@ -77,8 +84,13 @@ body {
     border-bottom: 150px solid #10a45d;
 }
 
-.left-tree { left: 2%; }
-.right-tree { right: 2%; }
+.left-tree {
+    left: 2%;
+}
+
+.right-tree {
+    right: 2%;
+}
 
 .trunk {
     position: absolute;
@@ -89,17 +101,23 @@ body {
     z-index: 1;
 }
 
-.left-trunk { left: calc(2% + 88px); }
-.right-trunk { right: calc(2% + 88px); }
+.left-trunk {
+    left: calc(2% + 88px);
+}
 
-/* GLOBURI */
+.right-trunk {
+    right: calc(2% + 88px);
+}
+
+/* GLOBURI - POZITIONATE FATA DE FIECARE BRAD */
 .ornament {
     position: absolute;
     width: 17px;
     height: 17px;
     border-radius: 50%;
-    z-index: 4;
+    z-index: 5;
     box-shadow: 0 0 12px currentColor;
+    border: 1px solid rgba(255,255,255,.5);
 }
 
 .red {
@@ -117,23 +135,17 @@ body {
     color: #38d5ff;
 }
 
-/* Brad stânga */
-.l1 { left: 9%; bottom: 53%; }
-.l2 { left: 14%; bottom: 47%; }
-.l3 { left: 6%; bottom: 43%; }
-.l4 { left: 17%; bottom: 37%; }
-.l5 { left: 9%; bottom: 34%; }
-.l6 { left: 20%; bottom: 29%; }
-.l7 { left: 14%; bottom: 25%; }
+/* Brad stanga */
+.left-tree .ornament {
+    left: var(--x);
+    top: var(--y);
+}
 
 /* Brad dreapta */
-.r1 { right: 9%; bottom: 53%; }
-.r2 { right: 14%; bottom: 47%; }
-.r3 { right: 6%; bottom: 43%; }
-.r4 { right: 17%; bottom: 37%; }
-.r5 { right: 9%; bottom: 34%; }
-.r6 { right: 20%; bottom: 29%; }
-.r7 { right: 14%; bottom: 25%; }
+.right-tree .ornament {
+    left: var(--x);
+    top: var(--y);
+}
 
 /* LUMINIȚE */
 .garland {
@@ -165,7 +177,7 @@ body {
     to { opacity: .3; }
 }
 
-/* ZĂPADĂ */
+/* ZAPADA */
 .ground {
     position: absolute;
     bottom: 0;
@@ -214,10 +226,7 @@ body {
 
 .birthday-title {
     letter-spacing: 3px;
-    text-shadow:
-        0 0 10px gold,
-        0 0 25px orange,
-        0 0 45px #ff8c00;
+    text-shadow: 0 0 10px gold, 0 0 25px orange, 0 0 45px #ff8c00;
     animation: titleGlow 2s infinite alternate;
 }
 
@@ -242,16 +251,24 @@ audio {
     width: 100%;
 }
 
+/* TELEFON */
 @media(max-width:600px) {
     .tree {
         transform: scale(.65);
         transform-origin: bottom;
     }
 
-    .left-tree { left: -70px; }
-    .right-tree { right: -70px; }
+    .left-tree {
+        left: -70px;
+    }
 
-    .player h1 { font-size: 30px; }
+    .right-tree {
+        right: -70px;
+    }
+
+    .player h1 {
+        font-size: 30px;
+    }
 
     .ornament {
         width: 13px;
@@ -276,35 +293,40 @@ audio {
     <div class="bulb" style="left:85%"></div>
 </div>
 
-<!-- BRAZI -->
-<div class="tree left-tree"></div>
-<div class="tree right-tree"></div>
+<!-- BRAD STANGA CU GLOBURI -->
+<div class="tree left-tree">
+    <div class="tree-shape"></div>
 
+    <div class="ornament red" style="--x:90px; --y:65px;"></div>
+    <div class="ornament gold" style="--x:65px; --y:105px;"></div>
+    <div class="ornament blue" style="--x:125px; --y:120px;"></div>
+    <div class="ornament gold" style="--x:85px; --y:160px;"></div>
+    <div class="ornament red" style="--x:45px; --y:200px;"></div>
+    <div class="ornament blue" style="--x:135px; --y:215px;"></div>
+    <div class="ornament gold" style="--x:95px; --y:255px;"></div>
+</div>
+
+<!-- BRAD DREAPTA CU GLOBURI -->
+<div class="tree right-tree">
+    <div class="tree-shape"></div>
+
+    <div class="ornament gold" style="--x:90px; --y:65px;"></div>
+    <div class="ornament red" style="--x:65px; --y:105px;"></div>
+    <div class="ornament blue" style="--x:125px; --y:120px;"></div>
+    <div class="ornament red" style="--x:85px; --y:160px;"></div>
+    <div class="ornament gold" style="--x:45px; --y:200px;"></div>
+    <div class="ornament blue" style="--x:135px; --y:215px;"></div>
+    <div class="ornament red" style="--x:95px; --y:255px;"></div>
+</div>
+
+<!-- TRUNCHIURI -->
 <div class="trunk left-trunk"></div>
 <div class="trunk right-trunk"></div>
 
-<!-- GLOBURI BRAD STÂNGA -->
-<div class="ornament red l1"></div>
-<div class="ornament gold l2"></div>
-<div class="ornament blue l3"></div>
-<div class="ornament gold l4"></div>
-<div class="ornament red l5"></div>
-<div class="ornament blue l6"></div>
-<div class="ornament gold l7"></div>
-
-<!-- GLOBURI BRAD DREAPTA -->
-<div class="ornament gold r1"></div>
-<div class="ornament red r2"></div>
-<div class="ornament blue r3"></div>
-<div class="ornament red r4"></div>
-<div class="ornament gold r5"></div>
-<div class="ornament blue r6"></div>
-<div class="ornament red r7"></div>
-
-<!-- ZĂPADĂ -->
+<!-- ZAPADA -->
 <div class="ground"></div>
 
-<!-- MESAJ LA MULȚI ANI -->
+<!-- MESAJ -->
 <div class="player">
     <h1 class="birthday-title">LA MULȚI ANI!</h1>
 
@@ -319,7 +341,7 @@ audio {
     </audio>
 </div>
 
-<!-- NINSOARE ANIMATĂ -->
+<!-- NINSOARE -->
 <script>
 for (let i = 0; i < 100; i++) {
     let s = document.createElement("div");
