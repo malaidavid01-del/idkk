@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Crăciun Fericit!</title>
+<title>Christmas Magic</title>
 
 <style>
 * {
@@ -14,193 +14,288 @@
 }
 
 body {
-    min-height: 100vh;
-    background: radial-gradient(circle, #174c3c, #061b19);
-    font-family: Arial, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    background: linear-gradient(#071426, #102e38 65%, #e5f0ed);
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
+}
+
+/* Stele */
+.stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(white 1px, transparent 1px),
+      radial-gradient(#fff 1px, transparent 1px);
+    background-size: 80px 80px, 130px 130px;
+    background-position: 0 0, 40px 50px;
+    opacity: .6;
+}
+
+/* Luna */
+.moon {
+    position: absolute;
+    top: 12%;
+    left: 45%;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #fff5cf;
+    box-shadow: 0 0 50px #fff5cf;
+}
+
+/* Brad */
+.tree {
+    position: absolute;
+    bottom: 12%;
+    width: 0;
+    height: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-bottom: 300px solid #087044;
+    filter: drop-shadow(0 0 15px #002c1c);
+}
+
+.tree::before {
+    content: "";
+    position: absolute;
+    top: 85px;
+    left: -85px;
+    border-left: 85px solid transparent;
+    border-right: 85px solid transparent;
+    border-bottom: 220px solid #0b8b51;
+}
+
+.tree::after {
+    content: "";
+    position: absolute;
+    top: 180px;
+    left: -60px;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-bottom: 150px solid #10a45d;
+}
+
+.left-tree { left: 2%; transform: scale(1.1); }
+.right-tree { right: 2%; transform: scale(1.1); }
+
+.trunk {
+    position: absolute;
+    bottom: 5%;
+    width: 45px;
+    height: 85px;
+    background: #704324;
+}
+
+.left-trunk { left: calc(2% + 88px); }
+.right-trunk { right: calc(2% + 88px); }
+
+/* Globuri */
+.ornament {
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    box-shadow: 0 0 12px currentColor;
+    z-index: 2;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: .5; }
+    to { opacity: 1; }
+}
+
+.o1 { left: 7%; bottom: 50%; background: red; color: red; }
+.o2 { left: 13%; bottom: 36%; background: gold; color: gold; }
+.o3 { left: 5%; bottom: 30%; background: cyan; color: cyan; }
+.o4 { right: 7%; bottom: 50%; background: gold; color: gold; }
+.o5 { right: 13%; bottom: 36%; background: red; color: red; }
+.o6 { right: 5%; bottom: 30%; background: cyan; color: cyan; }
+
+/* Zăpadă la sol */
+.ground {
+    position: absolute;
+    bottom: 0;
+    height: 13%;
+    width: 100%;
+    background: linear-gradient(white, #d4e8e8);
+    border-radius: 50% 50% 0 0;
+}
+
+/* Ghirlandă */
+.garland {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100px;
+    border-bottom: 3px solid #456b4c;
+    border-radius: 0 0 50% 50%;
+}
+
+.bulb {
+    position: absolute;
+    top: 75px;
+    width: 12px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffdf44;
+    box-shadow: 0 0 20px 5px #ffdf44;
+    animation: blink 1s infinite alternate;
+}
+
+.bulb:nth-child(even) {
+    background: #ff4040;
+    box-shadow: 0 0 20px 5px #ff4040;
+}
+
+@keyframes blink {
+    to { opacity: .3; }
+}
+
+/* Cadouri */
+.gift {
+    position: absolute;
+    bottom: 13%;
+    width: 55px;
+    height: 45px;
+    background: #b51232;
+    border: 2px solid gold;
+}
+
+.gift::before {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 100%;
+    left: 20px;
+    background: gold;
+}
+
+.gift::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 8px;
+    top: 0;
+    background: gold;
+}
+
+.g1 { left: 10%; }
+.g2 { left: 17%; background: #1768a0; }
+.g3 { right: 10%; }
+.g4 { right: 17%; background: #1768a0; }
+
+/* Player */
+.player {
     position: relative;
-}
-
-/* Playerul central */
-.container {
+    z-index: 10;
+    width: 420px;
+    max-width: 90%;
+    padding: 45px 30px;
     text-align: center;
-    padding: 45px;
-    width: 90%;
-    max-width: 500px;
-    background: rgba(0,0,0,0.45);
-    border: 2px solid #d4af37;
+    border: 1px solid rgba(255,215,120,.7);
     border-radius: 25px;
-    box-shadow: 0 0 40px rgba(255,215,0,0.25);
+    background: rgba(4, 20, 25, .82);
+    box-shadow: 0 0 60px rgba(255, 195, 50, .2);
     color: white;
-    z-index: 5;
+    backdrop-filter: blur(12px);
 }
 
-h1 {
-    color: #ffd700;
-    font-size: 38px;
-    margin-bottom: 25px;
+.player h1 {
+    color: #ffe4a0;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.player p {
+    margin: 15px 0 25px;
+    color: #c9d9d3;
 }
 
 audio {
     width: 100%;
-    margin-top: 20px;
 }
 
-p {
-    margin-top: 20px;
-    color: #ddd;
-}
-
-/* Globuri decorative */
-.ball {
-    position: absolute;
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    box-shadow: inset -7px -7px 10px rgba(0,0,0,.3),
-                0 0 15px currentColor;
-    animation: swing 3s ease-in-out infinite alternate;
-}
-
-.ball::before {
-    content: "";
-    position: absolute;
-    width: 10px;
-    height: 8px;
-    background: gold;
-    top: -7px;
-    left: 12px;
-}
-
-.red { background: #e31b23; color: #e31b23; }
-.gold { background: #ffd700; color: #ffd700; }
-.blue { background: #36b8db; color: #36b8db; }
-
-/* Luminițe */
-.lights {
-    position: absolute;
-    top: 0;
-    width: 100%;
-    display: flex;
-    justify-content: space-around;
-    padding: 25px;
-}
-
-.light {
-    width: 13px;
-    height: 18px;
-    border-radius: 50%;
-    background: #ffdd00;
-    box-shadow: 0 0 15px 5px #ffdd00;
-    animation: blink 1s infinite alternate;
-}
-
-.light:nth-child(even) {
-    background: #ff3333;
-    box-shadow: 0 0 15px 5px #ff3333;
-    animation-delay: .5s;
-}
-
-@keyframes blink {
-    from { opacity: .3; }
-    to { opacity: 1; }
-}
-
-@keyframes swing {
-    from { transform: rotate(-12deg); }
-    to { transform: rotate(12deg); }
-}
-
-/* Zăpadă */
+/* Fulgii */
 .snow {
     position: absolute;
     top: -20px;
     color: white;
-    animation: fall linear infinite;
+    animation: snowfall linear infinite;
     pointer-events: none;
+    z-index: 8;
 }
 
-@keyframes fall {
-    to { transform: translateY(110vh); }
+@keyframes snowfall {
+    to { transform: translateY(110vh) rotate(360deg); }
 }
 
-/* Brad decorativ în colțuri */
-.tree {
-    position: absolute;
-    bottom: 0;
-    width: 0;
-    height: 0;
-    border-left: 90px solid transparent;
-    border-right: 90px solid transparent;
-    border-bottom: 220px solid #0b5936;
-    filter: drop-shadow(0 0 10px #001a10);
+@media(max-width: 600px) {
+    .tree { transform: scale(.65); transform-origin: bottom; }
+    .left-tree { left: -70px; }
+    .right-tree { right: -70px; }
+    .player h1 { font-size: 28px; }
 }
-
-.tree.left { left: -35px; }
-.tree.right { right: -35px; }
-
 </style>
 </head>
 
 <body>
 
-<!-- Luminițe de Crăciun -->
-<div class="lights">
-    <div class="light"></div>
-    <div class="light"></div>
-    <div class="light"></div>
-    <div class="light"></div>
-    <div class="light"></div>
-    <div class="light"></div>
-    <div class="light"></div>
-    <div class="light"></div>
+<div class="stars"></div>
+<div class="moon"></div>
+
+<div class="garland">
+    <div class="bulb" style="left:10%"></div>
+    <div class="bulb" style="left:25%"></div>
+    <div class="bulb" style="left:40%"></div>
+    <div class="bulb" style="left:55%"></div>
+    <div class="bulb" style="left:70%"></div>
+    <div class="bulb" style="left:85%"></div>
 </div>
 
-<!-- Globuri -->
-<div class="ball red" style="top:20%;left:10%"></div>
-<div class="ball gold" style="top:40%;left:5%"></div>
-<div class="ball blue" style="top:65%;left:18%"></div>
-<div class="ball gold" style="top:25%;right:12%"></div>
-<div class="ball red" style="top:55%;right:8%"></div>
-<div class="ball blue" style="top:75%;right:20%"></div>
+<div class="tree left-tree"></div>
+<div class="tree right-tree"></div>
 
-<!-- Brazi -->
-<div class="tree left"></div>
-<div class="tree right"></div>
+<div class="trunk left-trunk"></div>
+<div class="trunk right-trunk"></div>
 
-<!-- Player central -->
-<div class="container">
-    <h1>Crăciun Fericit!</h1>
+<div class="ornament o1"></div>
+<div class="ornament o2"></div>
+<div class="ornament o3"></div>
+<div class="ornament o4"></div>
+<div class="ornament o5"></div>
+<div class="ornament o6"></div>
 
-    <h2>Muzică de Crăciun</h2>
+<div class="gift g1"></div>
+<div class="gift g2"></div>
+<div class="gift g3"></div>
+<div class="gift g4"></div>
+
+<div class="ground"></div>
+
+<div class="player">
+    <h1>Christmas Magic</h1>
+    <p>Let the magic of Christmas begin...</p>
 
     <audio controls>
         <source src="colind.mp3" type="audio/mpeg">
-        Browserul nu suportă redarea audio.
     </audio>
-
-    <p>Magia Crăciunului este în aer!</p>
 </div>
 
 <script>
-for (let i = 0; i < 80; i++) {
-    const snow = document.createElement("div");
-
-    snow.className = "snow";
-    snow.textContent = "❄";
-
-    snow.style.left = Math.random() * 100 + "vw";
-    snow.style.animationDuration =
-        (Math.random() * 6 + 4) + "s";
-    snow.style.animationDelay =
-        Math.random() * 5 + "s";
-    snow.style.fontSize =
-        (Math.random() * 15 + 10) + "px";
-
-    document.body.appendChild(snow);
+for (let i = 0; i < 100; i++) {
+    let s = document.createElement("div");
+    s.className = "snow";
+    s.textContent = "❄";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.fontSize = (Math.random() * 15 + 8) + "px";
+    s.style.animationDuration = (Math.random() * 7 + 4) + "s";
+    s.style.animationDelay = Math.random() * 8 + "s";
+    document.body.appendChild(s);
 }
 </script>
 
