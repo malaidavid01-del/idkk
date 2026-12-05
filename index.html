@@ -92,7 +92,7 @@ body {
 .left-trunk { left: calc(2% + 88px); }
 .right-trunk { right: calc(2% + 88px); }
 
-/* GLOBURI FIXATE PE BRAZI */
+/* GLOBURI */
 .ornament {
     position: absolute;
     width: 17px;
@@ -118,22 +118,22 @@ body {
 }
 
 /* Brad stânga */
-.l1 { left: 6%; bottom: 49%; }
-.l2 { left: 12%; bottom: 43%; }
-.l3 { left: 3%; bottom: 40%; }
-.l4 { left: 15%; bottom: 33%; }
-.l5 { left: 7%; bottom: 30%; }
-.l6 { left: 19%; bottom: 25%; }
-.l7 { left: 11%; bottom: 21%; }
+.l1 { left: 9%; bottom: 53%; }
+.l2 { left: 14%; bottom: 47%; }
+.l3 { left: 6%; bottom: 43%; }
+.l4 { left: 17%; bottom: 37%; }
+.l5 { left: 9%; bottom: 34%; }
+.l6 { left: 20%; bottom: 29%; }
+.l7 { left: 14%; bottom: 25%; }
 
 /* Brad dreapta */
-.r1 { right: 6%; bottom: 49%; }
-.r2 { right: 12%; bottom: 43%; }
-.r3 { right: 3%; bottom: 40%; }
-.r4 { right: 15%; bottom: 33%; }
-.r5 { right: 7%; bottom: 30%; }
-.r6 { right: 19%; bottom: 25%; }
-.r7 { right: 11%; bottom: 21%; }
+.r1 { right: 9%; bottom: 53%; }
+.r2 { right: 14%; bottom: 47%; }
+.r3 { right: 6%; bottom: 43%; }
+.r4 { right: 17%; bottom: 37%; }
+.r5 { right: 9%; bottom: 34%; }
+.r6 { right: 20%; bottom: 29%; }
+.r7 { right: 14%; bottom: 25%; }
 
 /* LUMINIȚE */
 .garland {
@@ -165,40 +165,6 @@ body {
     to { opacity: .3; }
 }
 
-/* CADOURI */
-.gift {
-    position: absolute;
-    bottom: 13%;
-    width: 55px;
-    height: 45px;
-    background: #b51232;
-    border: 2px solid gold;
-    z-index: 3;
-}
-
-.gift::before {
-    content: "";
-    position: absolute;
-    width: 10px;
-    height: 100%;
-    left: 20px;
-    background: gold;
-}
-
-.gift::after {
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 8px;
-    top: 0;
-    background: gold;
-}
-
-.g1 { left: 10%; }
-.g2 { left: 17%; background: #1768a0; }
-.g3 { right: 10%; }
-.g4 { right: 17%; background: #1768a0; }
-
 /* ZĂPADĂ */
 .ground {
     position: absolute;
@@ -224,7 +190,7 @@ body {
     }
 }
 
-/* PLAYER */
+/* FELICITARE */
 .player {
     position: relative;
     z-index: 10;
@@ -246,9 +212,30 @@ body {
     margin-bottom: 20px;
 }
 
+.birthday-title {
+    letter-spacing: 3px;
+    text-shadow:
+        0 0 10px gold,
+        0 0 25px orange,
+        0 0 45px #ff8c00;
+    animation: titleGlow 2s infinite alternate;
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow: 0 0 10px gold, 0 0 20px orange;
+        transform: scale(1);
+    }
+    to {
+        text-shadow: 0 0 20px gold, 0 0 45px orange;
+        transform: scale(1.05);
+    }
+}
+
 .player p {
     margin: 15px 0 25px;
     color: #c9d9d3;
+    line-height: 1.6;
 }
 
 audio {
@@ -265,6 +252,11 @@ audio {
     .right-tree { right: -70px; }
 
     .player h1 { font-size: 30px; }
+
+    .ornament {
+        width: 13px;
+        height: 13px;
+    }
 }
 </style>
 </head>
@@ -274,6 +266,7 @@ audio {
 <div class="stars"></div>
 <div class="moon"></div>
 
+<!-- LUMINIȚE -->
 <div class="garland">
     <div class="bulb" style="left:10%"></div>
     <div class="bulb" style="left:25%"></div>
@@ -290,7 +283,7 @@ audio {
 <div class="trunk left-trunk"></div>
 <div class="trunk right-trunk"></div>
 
-<!-- GLOBURI PE BRADUL STÂNG -->
+<!-- GLOBURI BRAD STÂNGA -->
 <div class="ornament red l1"></div>
 <div class="ornament gold l2"></div>
 <div class="ornament blue l3"></div>
@@ -299,7 +292,7 @@ audio {
 <div class="ornament blue l6"></div>
 <div class="ornament gold l7"></div>
 
-<!-- GLOBURI PE BRADUL DREPT -->
+<!-- GLOBURI BRAD DREAPTA -->
 <div class="ornament gold r1"></div>
 <div class="ornament red r2"></div>
 <div class="ornament blue r3"></div>
@@ -308,18 +301,17 @@ audio {
 <div class="ornament blue r6"></div>
 <div class="ornament red r7"></div>
 
-<!-- CADOURI -->
-<div class="gift g1"></div>
-<div class="gift g2"></div>
-<div class="gift g3"></div>
-<div class="gift g4"></div>
-
+<!-- ZĂPADĂ -->
 <div class="ground"></div>
 
-<!-- MUZICĂ -->
+<!-- MESAJ LA MULȚI ANI -->
 <div class="player">
-    <h1>La mulți ani!</h1>
-    <p>Fie ca magia sărbătorilor să vă aducă bucurie!</p>
+    <h1 class="birthday-title">LA MULȚI ANI!</h1>
+
+    <p>
+        Fie ca această zi specială să vă aducă
+        fericire, iubire, sănătate și împliniri!
+    </p>
 
     <audio controls>
         <source src="colind.mp3" type="audio/mpeg">
@@ -327,15 +319,19 @@ audio {
     </audio>
 </div>
 
+<!-- NINSOARE ANIMATĂ -->
 <script>
 for (let i = 0; i < 100; i++) {
     let s = document.createElement("div");
+
     s.className = "snow";
     s.textContent = "❄";
+
     s.style.left = Math.random() * 100 + "%";
     s.style.fontSize = (Math.random() * 15 + 8) + "px";
     s.style.animationDuration = (Math.random() * 7 + 4) + "s";
     s.style.animationDelay = Math.random() * 8 + "s";
+
     document.body.appendChild(s);
 }
 </script>
