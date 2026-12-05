@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas Magic</title>
+<title>La mulți ani!</title>
 
 <style>
 * {
@@ -17,37 +17,34 @@ body {
     height: 100vh;
     overflow: hidden;
     font-family: Georgia, serif;
-    background: linear-gradient(#071426, #102e38 65%, #e5f0ed);
+    background: linear-gradient(#071426, #102e38 70%, #dcebea);
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-/* Stele */
 .stars {
     position: absolute;
     inset: 0;
     background-image:
-      radial-gradient(white 1px, transparent 1px),
-      radial-gradient(#fff 1px, transparent 1px);
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#fff 1px, transparent 1px);
     background-size: 80px 80px, 130px 130px;
-    background-position: 0 0, 40px 50px;
-    opacity: .6;
+    opacity: .5;
 }
 
-/* Luna */
 .moon {
     position: absolute;
-    top: 12%;
-    left: 45%;
-    width: 90px;
-    height: 90px;
+    top: 10%;
+    left: 46%;
+    width: 85px;
+    height: 85px;
     border-radius: 50%;
     background: #fff5cf;
     box-shadow: 0 0 50px #fff5cf;
 }
 
-/* Brad */
+/* BRAZI */
 .tree {
     position: absolute;
     bottom: 12%;
@@ -56,7 +53,8 @@ body {
     border-left: 110px solid transparent;
     border-right: 110px solid transparent;
     border-bottom: 300px solid #087044;
-    filter: drop-shadow(0 0 15px #002c1c);
+    filter: drop-shadow(0 0 12px #002c1c);
+    z-index: 2;
 }
 
 .tree::before {
@@ -79,8 +77,8 @@ body {
     border-bottom: 150px solid #10a45d;
 }
 
-.left-tree { left: 2%; transform: scale(1.1); }
-.right-tree { right: 2%; transform: scale(1.1); }
+.left-tree { left: 2%; }
+.right-tree { right: 2%; }
 
 .trunk {
     position: absolute;
@@ -88,45 +86,56 @@ body {
     width: 45px;
     height: 85px;
     background: #704324;
+    z-index: 1;
 }
 
 .left-trunk { left: calc(2% + 88px); }
 .right-trunk { right: calc(2% + 88px); }
 
-/* Globuri */
+/* GLOBURI FIXATE PE BRAZI */
 .ornament {
     position: absolute;
     width: 17px;
     height: 17px;
     border-radius: 50%;
+    z-index: 4;
     box-shadow: 0 0 12px currentColor;
-    z-index: 2;
-    animation: glow 2s infinite alternate;
 }
 
-@keyframes glow {
-    from { opacity: .5; }
-    to { opacity: 1; }
+.red {
+    background: #ff3030;
+    color: #ff3030;
 }
 
-.o1 { left: 7%; bottom: 50%; background: red; color: red; }
-.o2 { left: 13%; bottom: 36%; background: gold; color: gold; }
-.o3 { left: 5%; bottom: 30%; background: cyan; color: cyan; }
-.o4 { right: 7%; bottom: 50%; background: gold; color: gold; }
-.o5 { right: 13%; bottom: 36%; background: red; color: red; }
-.o6 { right: 5%; bottom: 30%; background: cyan; color: cyan; }
-
-/* Zăpadă la sol */
-.ground {
-    position: absolute;
-    bottom: 0;
-    height: 13%;
-    width: 100%;
-    background: linear-gradient(white, #d4e8e8);
-    border-radius: 50% 50% 0 0;
+.gold {
+    background: #ffd700;
+    color: #ffd700;
 }
 
-/* Ghirlandă */
+.blue {
+    background: #38d5ff;
+    color: #38d5ff;
+}
+
+/* Brad stânga */
+.l1 { left: 6%; bottom: 49%; }
+.l2 { left: 12%; bottom: 43%; }
+.l3 { left: 3%; bottom: 40%; }
+.l4 { left: 15%; bottom: 33%; }
+.l5 { left: 7%; bottom: 30%; }
+.l6 { left: 19%; bottom: 25%; }
+.l7 { left: 11%; bottom: 21%; }
+
+/* Brad dreapta */
+.r1 { right: 6%; bottom: 49%; }
+.r2 { right: 12%; bottom: 43%; }
+.r3 { right: 3%; bottom: 40%; }
+.r4 { right: 15%; bottom: 33%; }
+.r5 { right: 7%; bottom: 30%; }
+.r6 { right: 19%; bottom: 25%; }
+.r7 { right: 11%; bottom: 21%; }
+
+/* LUMINIȚE */
 .garland {
     position: absolute;
     top: 0;
@@ -156,7 +165,7 @@ body {
     to { opacity: .3; }
 }
 
-/* Cadouri */
+/* CADOURI */
 .gift {
     position: absolute;
     bottom: 13%;
@@ -164,6 +173,7 @@ body {
     height: 45px;
     background: #b51232;
     border: 2px solid gold;
+    z-index: 3;
 }
 
 .gift::before {
@@ -189,7 +199,32 @@ body {
 .g3 { right: 10%; }
 .g4 { right: 17%; background: #1768a0; }
 
-/* Player */
+/* ZĂPADĂ */
+.ground {
+    position: absolute;
+    bottom: 0;
+    height: 13%;
+    width: 100%;
+    background: linear-gradient(white, #d4e8e8);
+    border-radius: 50% 50% 0 0;
+}
+
+.snow {
+    position: absolute;
+    top: -20px;
+    color: white;
+    animation: snowfall linear infinite;
+    pointer-events: none;
+    z-index: 8;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* PLAYER */
 .player {
     position: relative;
     z-index: 10;
@@ -199,16 +234,16 @@ body {
     text-align: center;
     border: 1px solid rgba(255,215,120,.7);
     border-radius: 25px;
-    background: rgba(4, 20, 25, .82);
-    box-shadow: 0 0 60px rgba(255, 195, 50, .2);
+    background: rgba(4,20,25,.85);
+    box-shadow: 0 0 60px rgba(255,195,50,.2);
     color: white;
     backdrop-filter: blur(12px);
 }
 
 .player h1 {
     color: #ffe4a0;
-    font-size: 35px;
-    margin-bottom: 15px;
+    font-size: 40px;
+    margin-bottom: 20px;
 }
 
 .player p {
@@ -220,25 +255,16 @@ audio {
     width: 100%;
 }
 
-/* Fulgii */
-.snow {
-    position: absolute;
-    top: -20px;
-    color: white;
-    animation: snowfall linear infinite;
-    pointer-events: none;
-    z-index: 8;
-}
+@media(max-width:600px) {
+    .tree {
+        transform: scale(.65);
+        transform-origin: bottom;
+    }
 
-@keyframes snowfall {
-    to { transform: translateY(110vh) rotate(360deg); }
-}
-
-@media(max-width: 600px) {
-    .tree { transform: scale(.65); transform-origin: bottom; }
     .left-tree { left: -70px; }
     .right-tree { right: -70px; }
-    .player h1 { font-size: 28px; }
+
+    .player h1 { font-size: 30px; }
 }
 </style>
 </head>
@@ -257,19 +283,32 @@ audio {
     <div class="bulb" style="left:85%"></div>
 </div>
 
+<!-- BRAZI -->
 <div class="tree left-tree"></div>
 <div class="tree right-tree"></div>
 
 <div class="trunk left-trunk"></div>
 <div class="trunk right-trunk"></div>
 
-<div class="ornament o1"></div>
-<div class="ornament o2"></div>
-<div class="ornament o3"></div>
-<div class="ornament o4"></div>
-<div class="ornament o5"></div>
-<div class="ornament o6"></div>
+<!-- GLOBURI PE BRADUL STÂNG -->
+<div class="ornament red l1"></div>
+<div class="ornament gold l2"></div>
+<div class="ornament blue l3"></div>
+<div class="ornament gold l4"></div>
+<div class="ornament red l5"></div>
+<div class="ornament blue l6"></div>
+<div class="ornament gold l7"></div>
 
+<!-- GLOBURI PE BRADUL DREPT -->
+<div class="ornament gold r1"></div>
+<div class="ornament red r2"></div>
+<div class="ornament blue r3"></div>
+<div class="ornament red r4"></div>
+<div class="ornament gold r5"></div>
+<div class="ornament blue r6"></div>
+<div class="ornament red r7"></div>
+
+<!-- CADOURI -->
 <div class="gift g1"></div>
 <div class="gift g2"></div>
 <div class="gift g3"></div>
@@ -277,12 +316,14 @@ audio {
 
 <div class="ground"></div>
 
+<!-- MUZICĂ -->
 <div class="player">
-    <h1>Christmas Magic</h1>
-    <p>Let the magic of Christmas begin...</p>
+    <h1>La mulți ani!</h1>
+    <p>Fie ca magia sărbătorilor să vă aducă bucurie!</p>
 
     <audio controls>
         <source src="colind.mp3" type="audio/mpeg">
+        Browserul nu suportă redarea audio.
     </audio>
 </div>
 
