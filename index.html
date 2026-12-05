@@ -14,6 +14,7 @@
 }
 
 body {
+    min-height: 100vh;
     height: 100vh;
     overflow: hidden;
     font-family: Georgia, serif;
@@ -92,7 +93,7 @@ body {
     right: 2%;
 }
 
-/* GLOBURI PE BRAD */
+/* GLOBURI */
 .ornament {
     position: absolute;
     width: 17px;
@@ -124,7 +125,7 @@ body {
     top: var(--y);
 }
 
-/* LUMINIȚE PE BRAD */
+/* LUMINIȚE PE BRAZI */
 .tree-light {
     position: absolute;
     width: 10px;
@@ -142,7 +143,9 @@ body {
 }
 
 @keyframes blink {
-    to { opacity: .3; }
+    to {
+        opacity: .3;
+    }
 }
 
 /* TRUNCHIURI */
@@ -163,7 +166,7 @@ body {
     right: calc(2% + 88px);
 }
 
-/* ZAPADA */
+/* ZĂPADĂ */
 .ground {
     position: absolute;
     bottom: 0;
@@ -173,18 +176,30 @@ body {
     border-radius: 50% 50% 0 0;
 }
 
+/* NINSOARE CONTINUĂ */
 .snow {
-    position: absolute;
-    top: -20px;
+    position: fixed;
+    top: -30px;
     color: white;
-    animation: snowfall linear infinite;
     pointer-events: none;
-    z-index: 8;
+    z-index: 20;
+    user-select: none;
+    animation: snowfall linear infinite;
 }
 
 @keyframes snowfall {
-    to {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
         transform: translateY(110vh) rotate(360deg);
+        opacity: 1;
     }
 }
 
@@ -221,6 +236,7 @@ body {
         text-shadow: 0 0 10px gold, 0 0 20px orange;
         transform: scale(1);
     }
+
     to {
         text-shadow: 0 0 20px gold, 0 0 45px orange;
         transform: scale(1.05);
@@ -252,6 +268,10 @@ audio {
         right: -70px;
     }
 
+    .player {
+        padding: 35px 20px;
+    }
+
     .player h1 {
         font-size: 30px;
     }
@@ -259,6 +279,11 @@ audio {
     .ornament {
         width: 13px;
         height: 13px;
+    }
+
+    .moon {
+        width: 60px;
+        height: 60px;
     }
 }
 </style>
@@ -269,7 +294,7 @@ audio {
 <div class="stars"></div>
 <div class="moon"></div>
 
-<!-- BRAD STANGA -->
+<!-- BRAD STÂNGA -->
 <div class="tree left-tree">
     <div class="tree-shape"></div>
 
@@ -311,10 +336,10 @@ audio {
 <div class="trunk left-trunk"></div>
 <div class="trunk right-trunk"></div>
 
-<!-- ZAPADA -->
+<!-- ZĂPADĂ PE JOS -->
 <div class="ground"></div>
 
-<!-- MESAJ -->
+<!-- FELICITARE -->
 <div class="player">
     <h1 class="birthday-title">LA MULȚI ANI!</h1>
 
@@ -331,16 +356,16 @@ audio {
 
 <!-- NINSOARE -->
 <script>
-for (let i = 0; i < 100; i++) {
+for (let i = 0; i < 150; i++) {
     let s = document.createElement("div");
 
     s.className = "snow";
     s.textContent = "❄";
 
-    s.style.left = Math.random() * 100 + "%";
+    s.style.left = Math.random() * 100 + "vw";
     s.style.fontSize = (Math.random() * 15 + 8) + "px";
-    s.style.animationDuration = (Math.random() * 7 + 4) + "s";
-    s.style.animationDelay = Math.random() * 8 + "s";
+    s.style.animationDuration = (Math.random() * 7 + 5) + "s";
+    s.style.animationDelay = -(Math.random() * 12) + "s";
 
     document.body.appendChild(s);
 }
@@ -348,4 +373,3 @@ for (let i = 0; i < 100; i++) {
 
 </body>
 </html>
-```
