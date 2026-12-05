@@ -1,12 +1,128 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
-    <h1>test</h1>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Crăciun Fericit!</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(#071b24, #123c35);
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255,255,255,0.08);
+            border: 2px solid gold;
+            border-radius: 25px;
+            box-shadow: 0 0 30px rgba(255,215,0,0.3);
+            z-index: 2;
+        }
+
+        h1 {
+            color: gold;
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .decorations {
+            font-size: 45px;
+            margin-bottom: 25px;
+        }
+
+        .music {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        p {
+            margin-top: 15px;
+            color: #eee;
+        }
+
+        .snow {
+            position: absolute;
+            top: -10px;
+            color: white;
+            animation: fall linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+    </style>
 </head>
+
 <body>
-    
+
+    <div class="container">
+        <div class="decorations">
+            🎄 🎅 🎁
+        </div>
+
+        <h1>Crăciun Fericit!</h1>
+
+        <div class="music">
+            <h2>🎵 Muzică de Crăciun</h2>
+
+            <audio controls>
+                <source src="colind.mp3" type="audio/mpeg">
+                Browserul tău nu suportă redarea audio.
+            </audio>
+
+            <p>Ascultă magia Crăciunului! ❄️</p>
+        </div>
+
+        <div class="decorations" style="margin-top:25px">
+            🎁 ⭐ ❄️
+        </div>
+    </div>
+
+    <script>
+        for (let i = 0; i < 70; i++) {
+            const snow = document.createElement("div");
+
+            snow.className = "snow";
+            snow.textContent = "❄";
+
+            snow.style.left = Math.random() * 100 + "vw";
+            snow.style.animationDuration =
+                (Math.random() * 5 + 3) + "s";
+
+            snow.style.animationDelay =
+                Math.random() * 5 + "s";
+
+            snow.style.fontSize =
+                (Math.random() * 15 + 10) + "px";
+
+            document.body.appendChild(snow);
+        }
+    </script>
+
 </body>
 </html>
